@@ -1,0 +1,89 @@
+@use '../design-system' as ds;
+
+.container {
+  min-height: calc(100vh - 56px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: ds.$color-bg-canvas;
+}
+
+.imagePanel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('https://images.unsplash.com/photo-1770988042803-904bb99911ff?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-size: cover;
+  background-position: center;
+  padding: ds.$space-8;
+}
+
+.image {
+  width: min(70%, 420px);
+  height: auto;
+  opacity: 0.9;
+}
+
+.imageOverlay {
+  position: absolute;
+  left: ds.$space-8;
+  bottom: ds.$space-8;
+  color: #f9fafb;
+  background: rgba(0, 0, 0, 0.5);
+  padding: ds.$space-4;
+  border-radius: ds.$radius-md;
+
+  h2 {
+    margin: 0 0 ds.$space-2;
+    font-size: 1.8rem;
+  }
+
+  p {
+    margin: 0;
+    max-width: 340px;
+    color: #e5e7eb;
+  }
+}
+
+.formPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: ds.$space-8;
+}
+
+.formShell {
+  @include ds.card;
+
+  width: min(100%, 460px);
+  padding: ds.$space-8;
+}
+
+.header {
+  margin-bottom: ds.$space-6;
+
+  h1 {
+    margin: 0;
+    color: ds.$color-text-primary;
+    font-size: 2rem;
+  }
+
+  p {
+    margin: ds.$space-2 0 0;
+    color: ds.$color-text-secondary;
+  }
+}
+
+@include ds.down-md {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .imagePanel {
+    min-height: 240px;
+  }
+
+  .formPanel {
+    padding-top: 0;
+  }
+}

@@ -1,0 +1,44 @@
+@use '../design-system' as ds;
+
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: ds.$color-bg-canvas;
+  padding: ds.$space-8;
+}
+
+.card {
+  @include ds.card;
+
+  width: min(100%, 720px);
+  padding: ds.$space-8;
+}
+
+.title {
+  margin: 0;
+  color: ds.$color-text-primary;
+  font-size: 2rem;
+}
+
+.subtitle {
+  margin: ds.$space-2 0 ds.$space-6;
+  color: ds.$color-text-secondary;
+}
+
+.grid {
+  display: grid;
+  gap: ds.$space-4;
+  grid-template-columns: 1fr 1fr;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+@include ds.down-md {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

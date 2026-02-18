@@ -1,0 +1,39 @@
+@use '../tokens/colors' as c;
+@use '../tokens/radius' as r;
+@use '../tokens/spacing' as s;
+@use '../tokens/typography' as t;
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: r.$radius-pill;
+  padding: s.$space-3 s.$space-5;
+  border: 1px solid transparent;
+  font-size: t.$font-size-sm;
+  font-weight: t.$font-weight-bold;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: c.$color-brand-primary;
+  color: #fff;
+
+  &:hover {
+    background: #e63d00;
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: c.$color-bg-surface;
+  color: c.$color-brand-secondary;
+  border-color: c.$color-brand-secondary;
+
+  &:hover {
+    background: #eef6fd;
+  }
+}

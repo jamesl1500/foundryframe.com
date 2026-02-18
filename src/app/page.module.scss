@@ -1,0 +1,67 @@
+@use '../styles/design-system' as ds;
+
+.page {
+  min-height: calc(100vh - 56px);
+  padding: ds.$space-8 ds.$space-4;
+  background: ds.$color-bg-canvas;
+}
+
+.main {
+  @include ds.app-shell(920px);
+  @include ds.card;
+
+  padding: ds.$space-10;
+  display: grid;
+  gap: ds.$space-8;
+}
+
+.intro {
+  display: grid;
+  gap: ds.$space-4;
+
+  h1 {
+    font-size: ds.$font-size-2xl;
+    line-height: 1.2;
+    color: ds.$color-text-primary;
+  }
+
+  p {
+    font-size: ds.$font-size-lg;
+    color: ds.$color-text-secondary;
+    max-width: 48ch;
+  }
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: ds.$space-3;
+}
+
+.primary {
+  @include ds.button-primary;
+}
+
+.secondary {
+  @include ds.button-secondary;
+}
+
+@include ds.down-md {
+  .page {
+    padding: ds.$space-4;
+  }
+
+  .main {
+    padding: ds.$space-6;
+  }
+
+  .intro {
+    h1 {
+      font-size: ds.$font-size-xl;
+    }
+
+    p {
+      font-size: ds.$font-size-md;
+    }
+  }
+}

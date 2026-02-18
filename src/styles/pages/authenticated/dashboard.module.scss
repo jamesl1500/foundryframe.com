@@ -1,0 +1,27 @@
+@use '../../design-system' as ds;
+
+.page {
+  min-height: calc(100vh - 56px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: ds.$space-8 ds.$space-4;
+}
+
+.pageInner {
+
+    .headline {
+
+        .headlineInner {
+
+            h1 {
+                font-size: ds.$font-size-lg;
+                margin-bottom: ds.$space-2;
+            }
+
+            p {
+                font-size: ds.$font-size-sm;
+                color: ds.$color-text-secondary;
+            }
+        }
+    }
+}

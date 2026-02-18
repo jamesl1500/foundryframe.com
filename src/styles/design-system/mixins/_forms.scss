@@ -1,0 +1,21 @@
+@use '../tokens/colors' as c;
+@use '../tokens/radius' as r;
+@use '../tokens/spacing' as s;
+
+@mixin input {
+  width: 100%;
+  border: 1px solid c.$color-border-default;
+  border-radius: r.$radius-sm;
+  padding: s.$space-3 s.$space-4;
+  background: c.$color-bg-surface;
+  color: c.$color-text-primary;
+  font: inherit;
+}
+
+@mixin focus-ring {
+  &:focus {
+    outline: 2px solid c.$color-focus;
+    outline-offset: 1px;
+    border-color: transparent;
+  }
+}

@@ -1,0 +1,21 @@
+@use '../tokens/colors' as c;
+@use '../tokens/elevation' as e;
+@use '../tokens/radius' as r;
+
+@mixin card {
+  background: c.$color-bg-surface;
+  border: 1px solid c.$color-border-default;
+  border-radius: r.$radius-md;
+  box-shadow: e.$shadow-sm;
+}
+
+@mixin card-hoverable {
+  @include card;
+
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: e.$shadow-md;
+    transform: translateY(-1px);
+  }
+}

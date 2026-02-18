@@ -1,0 +1,13 @@
+@use '../tokens/breakpoints' as bp;
+
+@mixin app-shell($max-width: 960px) {
+  width: 100%;
+  max-width: $max-width;
+  margin: 0 auto;
+}
+
+@mixin down-md {
+  @media (max-width: bp.$bp-md) {
+    @content;
+  }
+}
